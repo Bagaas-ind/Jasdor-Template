@@ -18,7 +18,7 @@ try {
   await page.getByRole('heading', { name: /Selamat datang di/ }).waitFor();
   await page.getByRole('heading', { name: /Pilih outlet JasDor terdekat/ }).waitFor();
   await page.getByRole('heading', { name: /Pilih outlet terdekat/ }).waitFor();
-  await page.getByRole('heading', { name: /Menu dari outlet pilihanmu|Pilih outlet untuk melihat katalog/ }).waitFor();
+  await page.getByRole('heading', { name: /Pilih menu dari tiga brand|Katalog tersedia setelah memilih outlet/ }).waitFor();
   await mkdir('artifacts', { recursive: true });
   await page.screenshot({ path: 'artifacts/jasdor-mobile.png', fullPage: true });
   await page.getByRole('button', { name: /Pilih outlet/ }).first().click();
