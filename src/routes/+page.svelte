@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { PageProps } from './$types';
-import {MapPin,Sun,Moon,Coffee,Ticket,ArrowRight,Search,ShoppingBag,Home,Store,CircleHelp,LocateFixed,Clock3,Plus,Minus,X,CheckCircle2,ChevronRight} from 'lucide-svelte';
+import {MapPin,Sun,Moon,Coffee,Ticket,ArrowRight,Search,ShoppingBag,Home,Store,CircleHelp,LocateFixed,Clock3,Plus,Minus,X,CheckCircle2,ChevronRight,Navigation} from 'lucide-svelte';
 let {data,form}:PageProps=$props();
 let dark=$state(false), service=$state('drink'), brand=$state('fore-coffee'), region=$state('Semua wilayah'), query=$state(''), chosen=$state(''), cart=$state<any[]>([]), showCart=$state(false), message=$state(''), fulfillment=$state('pickup'), userLat=$state<number|null>(null), userLng=$state<number|null>(null), locating=$state(false), detailOutlet=$state<any>(null);
 const brands=[{id:'fore-coffee',name:'Fore Coffee',logo:'F',color:'#d8f3e8'},{id:'kopi-kenangan',name:'Kopi Kenangan',logo:'KK',color:'#f8e6dc'},{id:'tomoro-coffee',name:'Tomoro Coffee',logo:'T',color:'#f8e8c8'}];
