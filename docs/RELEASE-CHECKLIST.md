@@ -1,32 +1,39 @@
 # Release Checklist
 
-Use this checklist before tagging a public release or deploying a customized business instance.
+Gunakan daftar ini sebelum deploy atau merilis instance bisnis yang sudah dikustomisasi.
 
-## Repository quality
-- [x] CI passes on Node.js 20 and 22 (latest successful run: commit `793b7cc`).
-- [x] Production build succeeds from a clean `npm ci`.
-- [ ] README setup and deployment commands are current.
-- [ ] License, contribution guide, and security policy are present.
-- [ ] No secrets, personal customer data, or unauthorized brand assets are committed.
+## Repository
+- [x] SvelteKit + TypeScript; README mengikuti stack yang aktif.
+- [x] CI menjalankan `npm run check` dan `npm run build` pada Node.js 20 dan 22.
+- [ ] Uji clean install dan build pada mesin lokal sebelum rilis.
+- [x] File environment contoh tersedia; tidak ada secret yang boleh masuk repository.
+- [ ] Audit lisensi semua foto, logo, dan aset brand pihak ketiga.
 
-## Starter customization
-- [ ] Business name and WhatsApp destination are configured.
-- [ ] Unused demo brands, cinema flow, and demo copy are removed or replaced.
-- [ ] Every outlet address, region, coordinate, map query, and operating hour is verified.
-- [ ] Every product name, variant, image, price, and source is reviewed.
-- [ ] Images have permission to be used and meaningful alt text.
-- [x] Mobile light/dark and desktop browser screenshots are generated and visually reviewed; repeat after business-specific styling changes.
+## Supabase dan keamanan
+- [ ] Project Supabase dibuat dan kedua migration dijalankan berurutan.
+- [ ] `PUBLIC_SUPABASE_URL` dan `PUBLIC_SUPABASE_ANON_KEY` diatur.
+- [ ] `SUPABASE_SERVICE_ROLE_KEY` hanya diatur pada server/hosting secret.
+- [ ] Akun admin dibuat melalui Supabase Auth dan UUID dimasukkan ke `admin_users`.
+- [ ] RLS diuji dengan anon, authenticated non-admin, admin, dan service_role.
+- [ ] Kebijakan privasi, retensi data pelanggan, syarat layanan, dan refund tersedia.
 
-## Order workflow
-- [x] Browser smoke test covers outlet selection and empty-search fallback. Manual region/GPS permission testing remains required.
-- [ ] Test GPS permission allowed, denied, and unsupported.
-- [x] Browser smoke test covers product customization, quantity increase/decrease, empty-cart state, and cart persistence after reload. Recheck on a real device after customization.
-- [x] Browser smoke test covers delivery address validation.
-- [ ] Test WhatsApp message content and destination on a real device after configuring the business number.
-- [x] Admin process for price, stock, accepted payment methods, cancellation, and fulfillment is documented. Payment instructions are sent manually after order confirmation; no gateway is expected. Payment instructions are sent manually after order confirmation; no gateway is expected.
+## Data katalog
+- [ ] Brand dan outlet aktif sudah diverifikasi.
+- [ ] Nomor WhatsApp per outlet sudah diuji; fallback global hanya digunakan bila memang sesuai.
+- [ ] Alamat, kota, kecamatan, koordinat, jam buka, dan status verifikasi sudah diperiksa.
+- [ ] Foto outlet dan gambar produk memiliki izin penggunaan dan alt text.
+- [ ] Harga, ketersediaan, varian, dan sumber harga sudah diverifikasi.
 
-## Production boundary
-- [ ] Do not advertise real-time outlet data, live stock, automated online payment, admin dashboard, or automated fulfillment unless implemented and tested.
-- [ ] Add a trusted backend before storing customer accounts, orders, payment state, or provider credentials.
-- [ ] Add privacy policy, terms, retention policy, and refund policy for the business.
-- [ ] Confirm brand names, logos, photos, and outlet data may legally be used.
+## Alur pesanan
+- [x] Server-side RPC menghitung harga dari database dan memeriksa outlet/brand/menu.
+- [x] Penyimpanan order dan item dilakukan dalam satu transaksi database.
+- [ ] Uji order pickup dan delivery pada project staging.
+- [ ] Uji order dengan produk tidak tersedia, outlet nonaktif, keranjang kosong, jumlah tidak valid, dan nomor WhatsApp belum dikonfigurasi.
+- [ ] Uji isi pesan dan tujuan WhatsApp pada perangkat nyata.
+- [ ] Tambahkan proses admin untuk konfirmasi, pembatalan, dan perubahan status pesanan.
+- [ ] Tentukan ongkir dan service fee bila bisnis menggunakannya.
+
+## Batas fitur saat ini
+- Dashboard admin saat ini mendukung login dan penambahan outlet/menu; edit/hapus, upload Storage, serta manajemen pesanan belum tersedia.
+- Tidak ada API supplier, direktori outlet nasional live, sinkronisasi stok/harga otomatis, atau payment gateway.
+- Data fallback lokal adalah ilustrasi. Saat Supabase dikonfigurasi tetapi gagal dibaca, data contoh tidak ditampilkan.
