@@ -4,10 +4,10 @@ let {data}=$props();
 let dark=$state(true), service=$state('drink'), brand=$state('fore-coffee'), region=$state('Semua wilayah'), query=$state(''), chosen=$state(''), cart=$state<any[]>([]), showCart=$state(false), message=$state('');
 const brands=[{id:'fore-coffee',name:'Fore Coffee',logo:'F',color:'#d8f3e8'},{id:'kopi-kenangan',name:'Kopi Kenangan',logo:'KK',color:'#f8e6dc'},{id:'tomoro-coffee',name:'Tomoro Coffee',logo:'T',color:'#f8e8c8'}];
 const demoOutlets=[
-{id:'f1',brand:'fore-coffee',name:'Fore Coffee — Raden Saleh',city:'Tangerang',district:'Ciledug',address:'Jl. Raden Saleh, Ciledug, Kota Tangerang',hours:'08.00–22.00',photo:'https://images.unsplash.com/photo-1554118811-1e0d58224f6e?w=900&q=85'},
+{id:'f1',brand:'fore-coffee',name:'Fore Coffee — Raden Saleh',city:'Tangerang',district:'Ciledug',address:'Jl. Raden Saleh, Ciledug, Kota Tangerang',hours:'08.00–22.00',verified:false,photo:'https://images.unsplash.com/photo-1554118811-1e0d58224f6e?w=900&q=85'},
 {id:'f2',brand:'fore-coffee',name:'Fore Coffee — BSD',city:'Tangerang Selatan',district:'Serpong',address:'Kawasan BSD, Tangerang Selatan',hours:'08.00–22.00',photo:'https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900&q=85'},
 {id:'k1',brand:'kopi-kenangan',name:'Kopi Kenangan — Citra Raya',city:'Tangerang',district:'Cikupa',address:'Kawasan Citra Raya, Cikupa, Kabupaten Tangerang',hours:'09.00–22.00',photo:'https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900&q=85'},
-{id:'t1',brand:'tomoro-coffee',name:'TOMORO Coffee — Pamulang',city:'Tangerang Selatan',district:'Pamulang',address:'Area Pamulang, Tangerang Selatan',hours:'08.00–23.00',photo:'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=900&q=85'}];
+{id:'t1',brand:'tomoro-coffee',name:'TOMORO Coffee — Pamulang',city:'Tangerang Selatan',district:'Pamulang',address:'Area Pamulang, Tangerang Selatan',hours:'08.00–23.00',verified:false,photo:'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=900&q=85'}];
 const demoProducts=[
 {id:'p1',brand:'fore-coffee',name:'Butterscotch Sea Salt Latte',price:28000,desc:'Espresso, susu, butterscotch dan sea salt cream.',image:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700&q=85'},
 {id:'p2',brand:'fore-coffee',name:'Iced Aren Latte',price:25000,desc:'Kopi susu dengan manis gula aren.',image:'https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=700&q=85'},
