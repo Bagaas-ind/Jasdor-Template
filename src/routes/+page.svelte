@@ -15,8 +15,8 @@ const demoProducts=[
 {id:'p3',brand:'kopi-kenangan',name:'Kopi Kenangan Mantan',price:24000,desc:'Kopi susu gula aren khas.',image:'https://images.unsplash.com/photo-1498804103079-a6351b050096?w=700&q=85'},
 {id:'p4',brand:'tomoro-coffee',name:'Iced Americano',price:20000,desc:'Espresso dengan air dan es.',image:'https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=700&q=85'}];
 const money=(v:number)=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(v);
-let outlets=$derived(data.configured?(data.connected?data.outlets.map((o:any)=>({id:o.id,brand:o.brand_id,name:o.name,city:o.city??'Indonesia',district:o.district??'',address:o.address,hours:o.opening_time&&o.closing_time?o.opening_time+'–'+o.closing_time:'Jam operasional cek admin',photo:o.photo_url||demoOutlets[0].photo,verified:o.verification_status==='verified'}):[]):demoOutlets);
-let products=$derived(data.configured?(data.connected?data.products.map((p:any)=>({id:p.id,brand:p.brand_id,name:p.name,price:p.price,desc:p.description??'',image:p.image_url||demoProducts[0].image}):[]):demoProducts);
+let outlets=$derived(data.configured ? (data.connected ? data.outlets.map((o:any)=>({id:o.id,brand:o.brand_id,name:o.name,city:o.city??'Indonesia',district:o.district??'',address:o.address,hours:o.opening_time&&o.closing_time?o.opening_time+'–'+o.closing_time:'Jam operasional cek admin',photo:o.photo_url||demoOutlets[0].photo,verified:o.verification_status==='verified'})) : []) : demoOutlets);
+let products=$derived(data.configured ? (data.connected ? data.products.map((p:any)=>({id:p.id,brand:p.brand_id,name:p.name,price:p.price,desc:p.description??'',image:p.image_url||demoProducts[0].image})) : []) : demoProducts);
 let visibleOutlets=$derived(outlets.filter((o:any)=>o.brand===brand&&(region==='Semua wilayah'||o.city===region)&&(query===''||(o.name+' '+o.address+' '+o.district).toLowerCase().includes(query.toLowerCase()))));
 let visibleProducts=$derived(products.filter((p:any)=>p.brand===brand));
 let total=$derived(cart.reduce((s:number,x:any)=>s+x.price*x.qty,0));
