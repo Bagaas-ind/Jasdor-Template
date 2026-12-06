@@ -7,11 +7,10 @@ let {data,form}:PageProps=$props();
 let dark=$state(false), service=$state('drink'), brand=$state('fore-coffee'), region=$state('Semua wilayah'), query=$state(''), chosen=$state(''), cart=$state<any[]>([]), showCart=$state(false), message=$state(''), fulfillment=$state('pickup'), userLat=$state<number|null>(null), userLng=$state<number|null>(null), locating=$state(false), detailOutlet=$state<any>(null), custom=$state<any>(null), prefs=$state({size:'Regular',temperature:'Ice',sugar:'Normal',ice:'Normal',note:''}), category=$state('Semua');
 const brands=[{id:'fore-coffee',name:'Fore Coffee',logo:'F',color:'#d8f3e8'},{id:'kopi-kenangan',name:'Kopi Kenangan',logo:'KK',color:'#f8e6dc'},{id:'tomoro-coffee',name:'Tomoro Coffee',logo:'T',color:'#f8e8c8'}];
 const brandSlug:Record<string,string>={'Fore Coffee':'fore-coffee','Kopi Kenangan':'kopi-kenangan','Tomoro Coffee':'tomoro-coffee'};
-const outletPhotos=[
-  'https://images.unsplash.com/photo-1554118811-1e0d58224f6e?w=900&q=85',
-  'https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900&q=85',
-  'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=900&q=85'
-];
+const outletPhotos = [0,1,2].map((variant) => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#d9efff"/><stop offset="1" stop-color="#8fc7eb"/></linearGradient></defs><rect width="900" height="560" fill="url(#g)"/><circle cx="740" cy="90" r="120" fill="#fff" opacity=".24"/><path d="M0 360L900 300V560H0Z" fill="#b8d8e9"/><rect x="140" y="130" width="620" height="310" rx="24" fill="#f8fcff"/><path d="M110 160L450 55L790 160Z" fill="#176da9"/><rect x="205" y="205" width="490" height="235" rx="12" fill="#dceefa"/><rect x="240" y="235" width="185" height="205" rx="8" fill="#8fc4e4"/><rect x="455" y="235" width="205" height="125" rx="8" fill="#fff"/><rect x="455" y="378" width="205" height="62" rx="8" fill="#176da9"/><text x="557" y="417" font-family="Arial" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">JASDOR</text><path d="M260 265h145m-145 28h145" stroke="#fff" stroke-width="8" opacity=".65"/><text x="450" y="500" font-family="Arial" font-size="22" font-weight="700" fill="#24516f" text-anchor="middle">OUTLET PARTNER ${variant+1}</text></svg>';
+  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+});
 const demoOutlets=OUTLETS.map((o:any,index:number)=>({
   id:o.id,brand:brandSlug[o.brand],name:o.name,city:o.region,district:'',
   address:o.address,hours:o.open+'–'+o.close,verified:false,
