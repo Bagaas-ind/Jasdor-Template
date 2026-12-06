@@ -9,7 +9,7 @@ export const handle: Handle = async ({ event, resolve }) => {
     event.locals.supabase = createServerClient(url, key, {
       cookies: {
         getAll: () => event.cookies.getAll(),
-        setAll: (cookies) => {
+        setAll: (cookies: Array<{ name: string; value: string; options: any }>) => {
           cookies.forEach(({ name, value, options }) => event.cookies.set(name, value, { ...options, path: '/' }));
         }
       }
