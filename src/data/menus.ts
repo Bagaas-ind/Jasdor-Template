@@ -1,18 +1,24 @@
 import type { Brand } from './outlets'
 export type MenuItem = { id:string; brand:Brand; name:string; category:string; price:number; description:string; image:string; sourceUrl?:string; popular?:boolean }
 const drinkArt = (name:string, category:string) => {
-  // Gunakan foto minuman dalam gelas/cup, bukan ilustrasi biji kopi atau foto makanan.
-  // Variasi foto dibagi agar kartu katalog tidak terlihat memakai satu gambar berulang.
   const n=name.toLowerCase();
-  const cupPhotos = category==='Makanan'
-    ? ['photo-1555507036-ab1f4038808a']
-    : n.includes('matcha') ? ['photo-1515823064-d6e0c04616a7','photo-1517701604599-bb29b565090c']
-    : (n.includes('choco')||n.includes('milo')||n.includes('taro')) ? ['photo-1517701604599-bb29b565090c','photo-1461023058943-07fcbe16d735']
-    : n.includes('americano') ? ['photo-1509042239860-f550ce710b93','photo-1517701550927-30cf4ba1dba5']
-    : ['photo-1461023058943-07fcbe16d735','photo-1509042239860-f550ce710b93','photo-1517701604599-bb29b565090c'];
-  const index = [...name].reduce((sum,char)=>sum+char.charCodeAt(0),0) % cupPhotos.length;
-  return 'https://images.unsplash.com/'+cupPhotos[index]+'?auto=format&fit=crop&w=900&q=85';
+  if (category === 'Makanan') {
+    const pastry = n.includes('donut') || n.includes('donat')
+      ? '<circle cx="160" cy="154" r="72" fill="#c98745"/><circle cx="160" cy="154" r="31" fill="#f4d6a8"/><path d="M103 118l15-12m25-17 9-17m40 19 12-15m24 52 17-4m-133 60 8 16m72 8 8 17" stroke="#f7d7a6" stroke-width="10" stroke-linecap="round"/>'
+      : '<path d="M73 183Q77 91 160 81Q243 91 247 183L230 209H90Z" fill="#c9894b"/><path d="M88 157Q160 111 232 157" fill="none" stroke="#f3d7ae" stroke-width="18" stroke-linecap="round"/><path d="M101 184h118" stroke="#8c4e2e" stroke-width="8" stroke-linecap="round"/>';
+    return svgArt(name, '#f7e8d6', '#c98745', pastry, 'PASTRY');
+  }
+  const palette = n.includes('matcha') ? ['#e5f1d9','#7b9b4a','#b5ce83']
+    : (n.includes('choco')||n.includes('milo')||n.includes('taro')) ? ['#f3e2d8','#79513e','#b48a75']
+    : (n.includes('tea')||n.includes('hibiscus')||n.includes('peach')||n.includes('berry')||n.includes('citrus')) ? ['#fce9d9','#c86c54','#e9a477']
+    : ['#e7eef4','#9b633c','#d5a16d'];
+  const liquid = '<path d="M104 100H216L201 239Q160 258 119 239Z" fill="'+palette[1]+'"/><path d="M111 113H209L196 147H116Z" fill="'+palette[2]+'" opacity=".78"/><path d="M121 174Q160 159 199 174L194 226Q160 243 126 226Z" fill="#fff" opacity=".12"/><circle cx="144" cy="131" r="8" fill="#fff" opacity=".45"/>';
+  return svgArt(name, palette[0], palette[1], liquid, n.includes('matcha')?'MATCHA':n.includes('choco')?'CHOCOLATE':'ICED COFFEE');
 };
+function svgArt(name:string,bg:string,accent:string,drink:string,label:string) {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="'+bg+'"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="cup" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".94"/><stop offset="1" stop-color="#dce8ef" stop-opacity=".76"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="10"/></filter></defs><rect width="320" height="320" rx="28" fill="url(#bg)"/><circle cx="260" cy="55" r="75" fill="'+accent+'" opacity=".09"/><ellipse cx="160" cy="265" rx="83" ry="13" fill="#20394d" opacity=".13" filter="url(#shadow)"/><path d="M180 66L207 24" stroke="'+accent+'" stroke-width="8" stroke-linecap="round"/><path d="M103 85H217L202 246Q160 263 118 246Z" fill="url(#cup)" stroke="#fff" stroke-width="5"/>'+drink+'<path d="M100 83Q160 71 220 83L215 99Q160 108 105 99Z" fill="#fff" stroke="#d4e0e8" stroke-width="3"/><path d="M123 116L132 226" stroke="#fff" stroke-width="8" opacity=".55" stroke-linecap="round"/><rect x="132" y="178" width="56" height="28" rx="8" fill="#fff" opacity=".88"/><text x="160" y="190" font-family="Arial,sans-serif" font-size="7" font-weight="700" fill="'+accent+'" text-anchor="middle">JASDOR</text><text x="160" y="198" font-family="Arial,sans-serif" font-size="5" fill="#52677a" text-anchor="middle">'+label+'</text><text x="160" y="294" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#41596d" text-anchor="middle">'+name.replace(/[&<>"]/g,'') .slice(0,30)+'</text></svg>';
+  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+}
 export const MENU_SOURCES = { 'Kopi Kenangan': 'https://kenanganglobal.com/id/menu', 'Fore Coffee': 'https://fore.coffee/menu/', 'Tomoro Coffee': 'https://tomoro-coffee.com/' } as const;
 export const MENUS: MenuItem[] = [
   {id:'kk-taro-cloud',brand:'Kopi Kenangan',name:'Taro Cloud Latte',category:'Kopi',price:15100,description:'Espresso, susu, dan krim taro.',image:drinkArt('Taro Cloud Latte','Kopi'),sourceUrl:MENU_SOURCES['Kopi Kenangan']},
