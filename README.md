@@ -4,7 +4,7 @@
 
 JasDor adalah **starter kit open-source website jasa order** untuk membangun katalog multi-brand dan multi-outlet, pencarian outlet, keranjang, checkout WhatsApp, serta dashboard pengelolaan.
 
-> **Status:** aplikasi SvelteKit + Supabase siap dikonfigurasi. Checkout, dashboard, dan upload media membutuhkan project Supabase milik pengguna. Dataset fallback hanya data ilustrasi, bukan direktori outlet, harga, stok, atau foto resmi/real-time.
+> **Status:** aplikasi SvelteKit + Supabase siap dikonfigurasi. Dataset demo saat ini memuat **99 item katalog kurasi** (Kopi Kenangan 30, Fore Coffee 50, TOMORO Coffee 19) dan **39 contoh outlet** (Kopi Kenangan 18, Fore Coffee 17, TOMORO Coffee 4). Setiap outlet menampilkan katalog penuh sesuai brand yang dipilih. Dataset outlet masih contoh terbatas, bukan direktori nasional; harga, ketersediaan, foto outlet, dan jam operasional wajib diverifikasi. Checkout, dashboard, dan upload media membutuhkan project Supabase milik pengguna.
 
 ## Fitur
 
@@ -81,9 +81,14 @@ Data outlet, harga, menu, dan foto harus dimasukkan serta diverifikasi oleh peng
 ## Pemeriksaan
 
 ```bash
+node scripts/test-data.mjs
+node scripts/test-pricing.mjs
+node scripts/test-whatsapp.mjs
 npm run check
 npm run build
 ```
+
+Dataset fallback: 99 item katalog kurasi dari tiga brand dan 39 contoh outlet. Saat brand dipilih, pelanggan melihat outlet brand tersebut; setelah outlet dipilih, katalog penuh brand itu ditampilkan untuk outlet pilihan. Data ini bukan API supplier, bukan daftar outlet nasional, dan tidak menjamin harga/stok real-time.
 
 GitHub Actions menjalankan check/build pada Node.js 20 dan 22 serta browser smoke test. Periksa tab Actions untuk hasil terbaru. Gunakan `docs/RELEASE-CHECKLIST.md` sebelum deploy.
 
