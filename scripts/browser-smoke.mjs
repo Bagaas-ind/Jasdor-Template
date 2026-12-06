@@ -29,7 +29,7 @@ try {
   await page.getByRole('heading', { name: 'Keranjangmu' }).waitFor();
   await page.locator('input[name="customer_name"]').waitFor();
   await page.locator('input[name="customer_phone"]').waitFor();
-  await page.locator('input[name="items"]').waitFor();
+  await page.locator('input[name="items"]').waitFor({ state: 'attached' });
   await page.getByRole('button', { name: /Buat pesanan & lanjut WhatsApp/ }).waitFor();
   await page.screenshot({ path: 'artifacts/jasdor-cart.png', fullPage: true });
   await page.setViewportSize({ width: 1440, height: 1000 });
