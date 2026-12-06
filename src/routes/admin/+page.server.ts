@@ -85,12 +85,12 @@ export const actions: Actions = {
     const brand_id = String(form.get('brand_id') ?? '');
     const address = String(form.get('address') ?? '').trim();
     const city = String(form.get('city') ?? '').trim();
-    if (!name || !UUID.test(brand_id) || address.length < 5 || !city) return fail(400, { error: 'Nama outlet, brand, kota, dan alamat valid wajib diisi.' });
+    if (!name || (brand_id && !UUID.test(brand_id)) || address.length < 5 || !city) return fail(400, { error: 'Nama outlet, kota, dan alamat valid wajib diisi.' });
     const image = await uploadImage(db, form.get('photo'), 'outlets');
     if (image.error) return fail(400, { error: image.error });
     const slug = slugify(name) + '-' + crypto.randomUUID().slice(0, 8);
     const { error } = await db.from('outlets').insert({
-      name, slug, brand_id, address, city,
+      name, slug, brand_id: brand_id || null, address, city,
       district: String(form.get('district') ?? '').trim() || null,
       photo_url: image.url || String(form.get('photo_url') ?? '').trim() || null,
       whatsapp_number: String(form.get('whatsapp_number') ?? '').replace(/\D/g, '') || null,

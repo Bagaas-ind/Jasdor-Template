@@ -97,3 +97,10 @@ GitHub Actions menjalankan check/build pada Node.js 20 dan 22 serta browser smok
 MIT untuk kode di repository ini. Merek, logo, foto, dan konten pihak ketiga tetap milik pemilik masing-masing.
 
 Dibuat oleh [Bagaas-ind](https://github.com/Bagaas-ind).
+
+
+## Model layanan multi-brand
+
+Pelanggan memilih outlet/titik layanan JasDor terlebih dahulu (dapat diurutkan berdasarkan GPS), lalu dapat membuka katalog Kopi Kenangan, Fore Coffee, dan TOMORO Coffee dari outlet yang sama. Outlet tidak lagi dibatasi hanya untuk produk dari satu brand. Migrasi `0004_multi_brand_outlets.sql` membuat relasi brand outlet opsional dan memperbarui validasi checkout agar produk lintas brand dapat masuk dalam pesanan yang sama.
+
+Data bawaan tetap merupakan dataset contoh/kurasi, bukan direktori nasional yang dijamin lengkap atau sinkronisasi supplier resmi. Admin wajib memverifikasi lokasi, koordinat, nomor WhatsApp, harga, ketersediaan, serta ketentuan operasional sebelum mengaktifkan transaksi.

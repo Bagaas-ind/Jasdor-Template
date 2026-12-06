@@ -727,3 +727,6 @@ body{background:linear-gradient(180deg,#eaf5fc 0%,#f7fbff 48%,#eaf4fb 100%)}
 .dark-mode .outlet-detail-sheet,.dark-mode .sheet-actions{background:#0b1d35}
 .dark-mode .sheet-info p{color:#c0d7e8}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand-card,.outlet-card,.menu-card{transition:none}}
+
+/* Multi-brand catalog selector */
+.catalog-brand-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.catalog-brand-tab{display:flex;align-items:center;gap:10px;justify-content:flex-start;padding:14px;border:1px solid var(--line,#dbe3ed);border-radius:16px;background:var(--card,#fff);color:var(--text,#182536);font-weight:700;cursor:pointer}.catalog-brand-tab>span{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#e5f2ee;color:#174c3a}.catalog-brand-tab small{margin-left:auto;color:var(--muted,#64748b);font-weight:500}.catalog-brand-tab.active{border-color:var(--primary,#2877c7);box-shadow:0 0 0 2px rgba(40,119,199,.14)}@media(max-width:640px){.catalog-brand-tabs{grid-template-columns:1fr}.catalog-brand-tab{padding:11px}}

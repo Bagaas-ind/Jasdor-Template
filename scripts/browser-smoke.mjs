@@ -16,12 +16,14 @@ try {
   assert.ok(ready, 'Preview server did not become available');
   await page.goto(baseURL, { waitUntil: 'networkidle' });
   await page.getByRole('heading', { name: /Selamat datang di/ }).waitFor();
-  await page.getByRole('heading', { name: /Pilih brand favorit/ }).waitFor();
+  await page.getByRole('heading', { name: /Pilih outlet JasDor terdekat/ }).waitFor();
   await page.getByRole('heading', { name: /Pilih outlet terdekat/ }).waitFor();
   await page.getByRole('heading', { name: /Menu dari outlet pilihanmu|Pilih outlet untuk melihat katalog/ }).waitFor();
   await mkdir('artifacts', { recursive: true });
   await page.screenshot({ path: 'artifacts/jasdor-mobile.png', fullPage: true });
   await page.getByRole('button', { name: /Pilih outlet/ }).first().click();
+  assert.equal(await page.locator('.catalog-brand-tab').count(), 3, 'One selected outlet must expose all three brand catalogs');
+  await page.locator('.catalog-brand-tab').filter({ hasText: 'Fore Coffee' }).click();
   await page.getByRole('button', { name: /Tambah Butterscotch/ }).click().catch(async () => {
     await page.locator('.product-body button').first().click();
   });

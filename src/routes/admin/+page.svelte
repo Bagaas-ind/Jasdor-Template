@@ -22,7 +22,7 @@ const statusLabel:Record<string,string>={pending:'Menunggu',confirmed:'Dikonfirm
 
 <div class="admin-grid">
 <section class="panel"><h2><PlusCircle size={18}/> Tambah outlet</h2><form method="POST" action="?/createOutlet" enctype="multipart/form-data">
-<label>Brand<select name="brand_id" required><option value="">Pilih brand</option>{#each data.brands as b}<option value={b.id}>{b.name}</option>{/each}</select></label>
+<label>Brand referensi (opsional)<select name="brand_id"><option value="">Outlet JasDor multi-brand</option>{#each data.brands as b}<option value={b.id}>{b.name}</option>{/each}</select></label>
 <label>Nama outlet<input name="name" required maxlength="120" placeholder="Contoh: Fore Coffee Citra Raya"/></label>
 <div class="two"><label>Kota / Kabupaten<input name="city" required placeholder="Kabupaten Tangerang"/></label><label>Kecamatan<input name="district" placeholder="Cikupa"/></label></div>
 <label>Alamat lengkap<textarea name="address" required minlength="5" rows="2"></textarea></label>
