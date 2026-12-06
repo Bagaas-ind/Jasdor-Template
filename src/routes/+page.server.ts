@@ -12,8 +12,8 @@ export const load: PageServerLoad = async () => {
   const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
   const [brands, outlets, products] = await Promise.all([
     db.from('brands').select('id,slug,name,logo_url').eq('is_active', true).order('sort_order'),
-    db.from('outlets').select('id,name,province,city,district,address,latitude,longitude,photo_url,gallery_urls,map_url,opening_note,whatsapp_number,verification_status,opening_time,closing_time,brand:brands!inner(slug)').eq('is_active', true).limit(100),
-    db.from('products').select('id,name,description,image_url,price,brand:brands!inner(slug)').eq('is_available', true).limit(100)
+    db.from('outlets').select('id,name,province,city,district,address,latitude,longitude,photo_url,gallery_urls,map_url,opening_note,whatsapp_number,verification_status,opening_time,closing_time,brand:brands!inner(slug)').eq('is_active', true).limit(1000),
+    db.from('products').select('id,name,description,image_url,price,category:categories(name),brand:brands!inner(slug)').eq('is_available', true).limit(500)
   ]);
   const hasError = Boolean(brands.error || outlets.error || products.error);
   return {
@@ -21,7 +21,7 @@ export const load: PageServerLoad = async () => {
     connected: !hasError,
     brands: brands.data ?? [],
     outlets: hasError ? [] : (outlets.data ?? []).map((row: any) => ({ ...row, brand_id: row.brand?.slug })),
-    products: hasError ? [] : (products.data ?? []).map((row: any) => ({ ...row, brand_id: row.brand?.slug }))
+    products: hasError ? [] : (products.data ?? []).map((row: any) => ({ ...row, brand_id: row.brand?.slug, category: row.category?.name ?? 'Kopi' }))
   };
 };
 

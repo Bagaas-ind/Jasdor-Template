@@ -52,4 +52,11 @@ for (const item of MENUS) {
 }
 const menuBrands = new Set(MENUS.map(item => item.brand))
 for (const brand of new Set(OUTLETS.map(item => item.brand))) assert.ok(menuBrands.has(brand), 'outlet brand has no menu: ' + brand)
-console.log('Dataset integrity: ' + OUTLETS.length + ' outlets and ' + MENUS.length + ' menu items passed.')
+for (const brand of ['Kopi Kenangan','Fore Coffee','Tomoro Coffee']) {
+  const brandOutlets = OUTLETS.filter(item => item.brand === brand);
+  const brandMenus = MENUS.filter(item => item.brand === brand);
+  assert.ok(brandOutlets.length > 0, brand + ': must have at least one sample outlet');
+  assert.ok(brandMenus.length >= 10, brand + ': catalog should contain at least 10 curated items');
+}
+assert.ok(MENUS.length >= 90, 'catalog should include an extensive multi-brand starter menu');
+console.log('Dataset integrity: ' + OUTLETS.length + ' outlets and ' + MENUS.length + ' menu items passed across all three brands.')
