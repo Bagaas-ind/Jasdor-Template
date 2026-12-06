@@ -49,9 +49,9 @@ export const load: PageServerLoad = async ({ locals }) => {
   return {
     user, isAdmin,
     brands: brands.data ?? [],
-    outlets: outlets.data ?? [],
-    products: products.data ?? [],
-    orders: orders.data ?? [],
+    outlets: (outlets.data ?? []).map((row: any) => ({ ...row, brand_name: Array.isArray(row.brands) ? row.brands[0]?.name : row.brands?.name })),
+    products: (products.data ?? []).map((row: any) => ({ ...row, brand_name: Array.isArray(row.brands) ? row.brands[0]?.name : row.brands?.name })),
+    orders: (orders.data ?? []).map((row: any) => ({ ...row, outlet_name: Array.isArray(row.outlets) ? row.outlets[0]?.name : row.outlets?.name })),
     loadError: [brands.error, outlets.error, products.error, orders.error].filter(Boolean).map((e) => e?.message).join(' | ')
   };
 };

@@ -44,7 +44,7 @@ const statusLabel:Record<string,string>={pending:'Menunggu',confirmed:'Dikonfirm
 
 <section class="panel collection"><div class="collection-head"><h2><Store size={18}/> Kelola outlet</h2><span>{data.outlets.length} data</span></div>
 {#each data.outlets as o}
-<details class="record"><summary><span><b>{o.name}</b><small>{o.brands?.name ?? 'Brand'} · {o.city} · {o.is_active?'Aktif':'Nonaktif'}</small></span><span class="summary-action">Edit data⌄</span></summary>
+<details class="record"><summary><span><b>{o.name}</b><small>{o.brand_name ?? 'Brand'} · {o.city} · {o.is_active?'Aktif':'Nonaktif'}</small></span><span class="summary-action">Edit data⌄</span></summary>
 <div class="record-content">
 {#if o.photo_url}<img class="preview" src={o.photo_url} alt={'Foto '+o.name}/>{/if}
 <form method="POST" action="?/updateOutlet" enctype="multipart/form-data">
@@ -64,7 +64,7 @@ const statusLabel:Record<string,string>={pending:'Menunggu',confirmed:'Dikonfirm
 
 <section class="panel collection"><div class="collection-head"><h2><Coffee size={18}/> Kelola katalog menu</h2><span>{data.products.length} data</span></div>
 {#each data.products as p}
-<details class="record"><summary><span><b>{p.name}</b><small>{p.brands?.name ?? 'Brand'} · {money(p.price)} · {p.is_available?'Tersedia':'Nonaktif'}</small></span><span class="summary-action">Edit data⌄</span></summary>
+<details class="record"><summary><span><b>{p.name}</b><small>{p.brand_name ?? 'Brand'} · {money(p.price)} · {p.is_available?'Tersedia':'Nonaktif'}</small></span><span class="summary-action">Edit data⌄</span></summary>
 <div class="record-content">
 {#if p.image_url}<img class="preview product-preview" src={p.image_url} alt={'Foto '+p.name}/>{/if}
 <form method="POST" action="?/updateProduct" enctype="multipart/form-data">
@@ -84,7 +84,7 @@ const statusLabel:Record<string,string>={pending:'Menunggu',confirmed:'Dikonfirm
 <section class="panel collection"><div class="collection-head"><h2><ClipboardList size={18}/> Pesanan masuk</h2><span>{data.orders.length} terbaru</span></div>
 {#each data.orders as order}
 <details class="record order-record">
-<summary><span><b>{order.order_code} · {order.customer_name}</b><small>{order.outlets?.name??'Outlet dihapus'} · {new Date(order.created_at).toLocaleString('id-ID')} · {money(order.total)}</small></span><span class={'status status-'+order.status}>{statusLabel[order.status]??order.status}</span></summary>
+<summary><span><b>{order.order_code} · {order.customer_name}</b><small>{order.outlet_name??'Outlet dihapus'} · {new Date(order.created_at).toLocaleString('id-ID')} · {money(order.total)}</small></span><span class={'status status-'+order.status}>{statusLabel[order.status]??order.status}</span></summary>
 <div class="record-content">
 <div class="order-meta"><span>WhatsApp pelanggan: <b>{order.customer_phone??'-'}</b></span><span>Metode: <b>{order.fulfillment_method==='pickup'?'Ambil sendiri':'Delivery'}</b></span></div>
 {#if order.delivery_address}<p class="muted">Alamat: {order.delivery_address}</p>{/if}
