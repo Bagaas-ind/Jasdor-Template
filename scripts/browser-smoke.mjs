@@ -25,6 +25,7 @@ try {
   await page.getByRole('button', { name: /Tambah Butterscotch/ }).click().catch(async () => {
     await page.locator('.product-body button').first().click();
   });
+  await page.getByRole('button', { name: /Tambah ke keranjang/ }).click();
   await page.getByRole('button', { name: /Keranjang/ }).click();
   await page.getByRole('heading', { name: 'Keranjangmu' }).waitFor();
   await page.locator('input[name="customer_name"]').waitFor();
