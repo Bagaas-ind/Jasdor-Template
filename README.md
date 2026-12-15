@@ -36,6 +36,16 @@ Buka `http://localhost:5173`. **Untuk melihat tampilan demo, Supabase belum waji
 
 Di Windows CMD/PowerShell, perintah di atas dapat dijalankan satu per satu. Jika ingin menyiapkan konfigurasi database, salin `.env.example` menjadi `.env` (CMD: `copy .env.example .env`).
 
+## Jalankan pemeriksaan domain
+
+Jalankan pemeriksaan helper harga dan tautan WhatsApp tanpa membuka browser:
+
+```bash
+npm test
+```
+
+Atau jalankan terpisah dengan `npm run test:pricing` dan `npm run test:whatsapp`.
+
 ## Alur pelanggan
 
 1. Pilih outlet JasDor atau gunakan GPS untuk mengurutkan outlet yang memiliki koordinat.
