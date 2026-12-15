@@ -46,7 +46,9 @@ export type PriceQuote = {
 const amount = (value: number | null | undefined, field: string): number => {
   if (value == null) return 0
   if (!Number.isFinite(value) || value < 0) throw new Error(`${field} must be a non-negative number`)
-  return Math.round(value)
+  const rounded = Math.round(value)
+  if (!Number.isSafeInteger(rounded)) throw new Error(`${field} exceeds the safe integer range`)
+  return rounded
 }
 
 export function calculatePriceQuote(input: ProductPriceInput, fallbackSellingPrice?: number): PriceQuote {
