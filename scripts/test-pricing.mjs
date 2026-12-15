@@ -53,6 +53,7 @@ assert.ok(validateCheckoutQuote(malformedExpiry).length > 0)
 
 assert.throws(() => calculatePriceQuote({ ...base, costPrice: -1 }), /non-negative/)
 assert.throws(() => calculatePriceQuote({ ...base, voucherFee: Number.NaN }), /non-negative/)
+assert.throws(() => calculatePriceQuote({ ...base, costPrice: Number.MAX_SAFE_INTEGER + 10 }), /safe integer range/)
 
 const belowCost = calculatePriceQuote({ ...base, sellingPrice: 19000 })
 assert.ok(validateCheckoutQuote(belowCost, 1).some(message => message.includes('margin minimum')))
