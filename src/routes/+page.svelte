@@ -30,7 +30,7 @@ function add(p:any){if(!chosen){message='Pilih outlet terlebih dahulu.';return;}
 function addCustom(){if(!custom)return;const key=[custom.id,prefs.size,prefs.temperature,prefs.sugar,prefs.ice,prefs.note].join('|');const old=cart.find((x:any)=>x.key===key);cart=old?cart.map((x:any)=>x.key===key?{...x,qty:x.qty+1}:x):[...cart,{...custom,...prefs,key,qty:1}];custom=null;message='Menu ditambahkan ke keranjang';}
 function qty(key:string,d:number){cart=cart.map((x:any)=>x.key===key?{...x,qty:x.qty+d}:x).filter((x:any)=>x.qty>0);}
 function location(){if(!navigator.geolocation){message='Browser tidak mendukung GPS.';return;}locating=true;navigator.geolocation.getCurrentPosition((p)=>{userLat=p.coords.latitude;userLng=p.coords.longitude;locating=false;region='Semua wilayah';message='Lokasi ditemukan. Outlet berkoordinat diurutkan dari terdekat.';},()=>{locating=false;message='Akses lokasi ditolak. Pilih wilayah secara manual.';},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});}
-function chooseOutlet(o:any){chosen=o.id;cart=[];query='';category='Semua';message='Outlet dipilih. Silakan pilih salah satu dari tiga katalog brand.';document.getElementById('catalog')?.scrollIntoView({behavior:'smooth'});}
+function chooseOutlet(o:any){if(chosen===o.id){message='Outlet ini sudah dipilih.';return;}if(cart.length>0){message='Keranjang masih berisi pesanan. Selesaikan atau kosongkan keranjang sebelum mengganti outlet.';return;}chosen=o.id;query='';category='Semua';message='Outlet dipilih. Silakan pilih salah satu dari tiga katalog brand.';document.getElementById('catalog')?.scrollIntoView({behavior:'smooth'});}
 
 </script>
 <svelte:head><title>JasDor — Pesan minuman, makanan & tiket</title></svelte:head>
