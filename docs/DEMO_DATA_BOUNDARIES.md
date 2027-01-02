@@ -17,3 +17,9 @@ The bundled catalog and outlet records are demonstration data, not a live invent
 - Obtain permission for logos, product images, and other third-party brand assets.
 
 The demo dataset is useful for exercising the interface; it must not be presented as a verified national directory.
+
+## Demo-to-production handoff
+
+Keep demo and production configuration separate. Before enabling real orders, verify the catalog source, outlet ownership, contact destination, price calculation, and order confirmation flow with the operator.
+
+Do not accept a client-submitted total as authoritative. Recalculate prices from trusted server-side data, and make the demo status visible anywhere sample records could be mistaken for a real offer.
